@@ -72,6 +72,13 @@ function mine() {
 const busy = async (btn, msg, fn) => { btn.disabled = true; tell(msg, ''); try { await fn(); } catch (e) { tell(msg, e.message); } btn.disabled = false; };
 const form = (id, fn) => { const f = $(id); f.onsubmit = ev => { ev.preventDefault(); if (navigator.webdriver || !ev.isTrusted) { tell(f.querySelector('.msg'), 'RealMarks is for people, so this form can’t be filled in by software.'); return; } const bad = [...f.elements].find(x => !x.checkValidity()), m = f.querySelector('.msg'); if (bad) { tell(m, 'Please fill in: ' + (bad.labels[0]?.firstChild.textContent.trim() || 'every field')); bad.focus(); return; } busy(f.querySelector('button:not(.chip)'), m, () => fn(m, f)); }; };
 
+const gate = need => { $('inviteform').hidden = !need; $('logform').hidden = need; };
+form('inviteform', async (m, f) => {
+  tell(m, 'Checking that you’re a person…', 1); const token = await person(f, 'invite'); tell(m, 'Sending…', 1);
+  await api({ action: 'invite', token, email: $('email').value.trim() });
+  f.reset(); tell(m, 'Check your email. If that address can get a link, it’s on its way. Look in spam too, then open the link on the device you’ll use.', 1);
+});
+$('havecode').onclick = () => { gate(false); $('invitebox').hidden = false; $('invite').focus(); };
 form('logform', async (m, f) => {
   if (!$('agree').checked) throw Error('Please confirm the statement before you continue.');
   const invite = $('invite').value.trim(), model = $('model').value; tell(m, 'Checking that you’re a person…', 1); const token = await person(f, 'log'); tell(m, 'Saving…', 1);
@@ -132,7 +139,7 @@ const COST = ['No real cost', 'It took extra time', 'I had to redo the work', 'I
 function route(ev) {
   const priv = location.hash.match(/^#e=([\w-]+)\.(\w+)$/), join = location.hash.match(/^#join=([\w-]+)$/);
   if (priv) { hold({ id: priv[1], key: priv[2] }); history.replaceState(null, '', '#mine'); }
-  if (join) { mem.invite = join[1]; keep(); history.replaceState(null, '', '#log'); }
+  if (join) { mem.invite = join[1]; $('invite').value = ''; gate(false); keep(); history.replaceState(null, '', '#log'); }
   if (mem.invite && !$('invite').value) { $('invite').value = mem.invite; $('invitebox').hidden = !!join || !!mem.items.length; }
   const h = location.hash.slice(1), v = ['log', 'mine', 'how'].includes(h) ? h : 'record';
   for (const n of ['record', 'log', 'mine', 'how']) $('v-' + n).hidden = n !== v;
@@ -157,7 +164,8 @@ $('note').addEventListener('change', () => { const c = !$('task').value && COMMO
 // A wrong invite code must be correctable even when it came from the link.
 new MutationObserver(() => { if (/invite code/.test($('logform').querySelector('.msg').textContent)) $('invitebox').hidden = false; }).observe($('logform').querySelector('.msg'), { childList: true });
 addEventListener('hashchange', route); trail(); route();
-function shut() { $('closed').hidden = false; $('closed').textContent = 'RealMarks isn’t open for new entries yet. You can look around.'; $('logform').querySelector('button:not(.chip)').disabled = true; }
+if (!mem.invite && !$('invite').value) gate(true);
+function shut() { $('inviteform').querySelector('button:not(.chip)').disabled = true; $('closed').hidden = false; $('closed').textContent = 'RealMarks isn’t open for new entries yet. You can look around.'; $('logform').querySelector('button:not(.chip)').disabled = true; }
 $('funding').textContent = 'RealMarks takes no money from the AI companies it lists. If that ever changes, it will say so here.';
 try {
   await record();

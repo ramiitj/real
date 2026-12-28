@@ -141,7 +141,8 @@ function route(ev) {
   if (priv) { hold({ id: priv[1], key: priv[2] }); history.replaceState(null, '', '#mine'); }
   if (join) { mem.invite = join[1]; $('invite').value = ''; gate(false); keep(); history.replaceState(null, '', '#log'); }
   if (mem.invite && !$('invite').value) { $('invite').value = mem.invite; $('invitebox').hidden = !!join || !!mem.items.length; }
-  const h = location.hash.slice(1), v = ['log', 'mine', 'how'].includes(h) ? h : 'record';
+  const h = location.hash.slice(1), v = h === 'start' ? 'log' : ['log', 'mine', 'how'].includes(h) ? h : 'record';
+  if (h === 'start') gate(true);   // always shows the email step, even in a browser that already has a link
   for (const n of ['record', 'log', 'mine', 'how']) $('v-' + n).hidden = n !== v;
   document.body.classList.toggle('inner', v !== 'record');
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

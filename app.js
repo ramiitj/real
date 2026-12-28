@@ -9,7 +9,7 @@ const WORDS = { held: 'Held up', partly: 'Partly held up', missed: 'Missed', uns
 let cfg = { rules: {} }, entries = [], last = null, seen = [];
 
 async function api(data) {
-  if (!API) throw Error('RealMarks isn’t connected yet.');
+  if (!API) throw Error('Nothing to show yet. RealMarks isn’t open for entries.');
   let d;
   // Plain text keeps this a simple request, which is what Google Apps Script accepts from another site.
   try { const r = await fetch(API, data ? { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) } : {}); d = await r.json(); }
@@ -22,6 +22,7 @@ const tell = (el, t, ok) => { el.textContent = t; el.classList.toggle('ok', !!ok
 let tsReady;
 const turnstile = () => tsReady ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = () => ok(window.turnstile); s.onerror = () => { tsReady = null; no(Error('The check that you’re a person couldn’t load. Turn off any blocker for this site and try again.')); }; document.head.append(s); });
 async function person(f, action) {
+  if (!API || !SITEKEY) throw Error('RealMarks isn’t open yet, so nothing was sent.');
   const t = await turnstile(), box = document.createElement('div'); f.querySelector('.ts').replaceChildren(box);
   try {
     return await new Promise((ok, no) => {
@@ -156,9 +157,10 @@ $('note').addEventListener('change', () => { const c = !$('task').value && COMMO
 // A wrong invite code must be correctable even when it came from the link.
 new MutationObserver(() => { if (/invite code/.test($('logform').querySelector('.msg').textContent)) $('invitebox').hidden = false; }).observe($('logform').querySelector('.msg'), { childList: true });
 addEventListener('hashchange', route); trail(); route();
+function shut() { $('closed').hidden = false; $('closed').textContent = 'RealMarks isn’t open for new entries yet. You can look around.'; $('logform').querySelector('button:not(.chip)').disabled = true; }
 $('funding').textContent = 'RealMarks takes no money from the AI companies it lists. If that ever changes, it will say so here.';
 try {
   await record();
   $('runner').textContent = cfg.operator ? `This trial is run by ${cfg.operator}. Contact: ${cfg.contact}` : 'The person running this trial hasn’t been added yet.';
-  if (!cfg.open) { $('closed').hidden = false; $('closed').textContent = 'RealMarks isn’t open for new entries yet. You can look around.'; $('logform').querySelector('button:not(.chip)').disabled = true; }
-} catch (e) { $('list').innerHTML = `<p>${esc(e.message)}</p>`; }
+  if (!cfg.open) shut();
+} catch (e) { if (!API || !SITEKEY) { shut(); $('reportform').querySelector('button:not(.chip)').disabled = true; $('runner').textContent = 'The person running this trial hasn’t been added yet.'; } $('list').innerHTML = `<p>${esc(e.message)}</p>`; }

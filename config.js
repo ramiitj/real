@@ -1,7 +1,7 @@
 // Paste the web app address from Google Apps Script between the quotes. It ends in /exec.
-export const API = '';
+export const API = 'https://script.google.com/macros/s/AKfycbxUKB8trc15e_HkZPDWKHAgDUAHdZsPbA2MCnsMw90oEpE4eQvWaQLCw495bAqkPD6YFA/exec';
 // The site key from Cloudflare Turnstile. This one is meant to be public. The secret key never goes here.
-export const SITEKEY = '';
+export const SITEKEY = '0x4AAAAAAHFApxMTLY42jQbB';
 export const MODELS = ['ChatGPT', 'Claude', 'Copilot', 'DeepSeek', 'Gemini', 'Grok', 'Meta AI', 'Mistral', 'Perplexity', 'Qwen', 'Sarvam', 'Other'];
 // Used when a version’s own thinking levels aren’t known.
 export const LEVELS = ['Off', 'Low', 'Medium', 'High', 'Extra high', 'Max'];

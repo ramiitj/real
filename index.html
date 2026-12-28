@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RealMarks</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A public record, kept by people, of whether AI answers held up in real life."><meta name="robots" content="noindex,nofollow,noai,noimageai"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script src="app.js" type="module"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="in bar"><a class="brand" href="#record"><svg class="mark" viewBox="0 0 74 18" aria-hidden="true"><circle cx="8" cy="9" r="6.5"/><circle cx="27" cy="9" r="6.5"/><path d="M41 4l10 10M51 4L41 14"/><circle cx="65" cy="9" r="6.5"/></svg><span>RealMarks</span></a>
+<nav aria-label="Main"><a href="#record">The record</a><a href="#log">Log a use</a><a href="#mine">My follow-ups</a><a href="#how">How it works</a></nav></div>
+<div class="in hero"><p>Invited trial</p><h1>Every AI has a score. Did it hold up?</h1><p>A record kept by people. Log what you used an AI for, then come back and say how it turned out.</p></div>
+<svg class="hill" viewBox="0 0 1080 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 30C240 4 470 8 700 20S980 26 1080 10V73H0z" fill="#8db89d"/><path d="M0 48C260 26 520 62 1080 32V73H0z" fill="#2f6a4e"/><g id="trail"></g></svg></header>
+<p id="closed" class="notice" role="status" hidden></p>
+<main id="main" tabindex="-1">
+<section id="v-record"><h2>What people report, task by task</h2><p class="lead">Listed alphabetically. This is not a ranking.</p><div id="list" aria-live="polite"><p>Loading the record…</p></div><div id="extra"></div>
+<p class="small">People choose to take part and report their own results. This is not a controlled comparison between AIs, and it isn’t advice about which one to use.</p></section>
+
+<section id="v-log" hidden><h2>Log it before you know how it turns out</h2><p class="lead">Pick something you’re really relying on, whether you expect it to go well or badly.</p>
+<form id="logform" novalidate><label for="model">Which AI?<select id="model" required><option value="">Choose one</option></select></label>
+<label for="version">Version <small>As shown in the app. Leave empty if you’re not sure.</small><input id="version" maxlength="40" autocomplete="off"></label>
+<label for="mode">Thinking level <small>Some apps call it reasoning, effort or mode. Skip this if yours doesn’t show one.</small><select id="mode"></select></label>
+<label for="task">What kind of task?<select id="task" required><option value="">Choose one</option></select></label>
+<label for="stakes">What happens if it’s wrong?<select id="stakes" required><option value="">Choose one</option><option value="low">Low: easy to fix</option><option value="medium">Medium: costs time or money</option><option value="high">High: could seriously hurt someone</option></select></label>
+<p id="urgent" class="wide notice" hidden>RealMarks can’t help with emergencies. If someone may be harmed, contact a professional or your local emergency service first.</p>
+<label for="note" class="wide">What are you relying on it for? <small>One line, kept private. Leave out names, clients and anything confidential.</small><input id="note" maxlength="160" required autocomplete="off"></label>
+<label for="checked">Did you check the answer?<select id="checked" required><option value="">Choose one</option><option value="no">No</option><option value="part">Some of it</option><option value="yes">Yes, all of it</option></select></label>
+<label for="used">When did you use it? <small>Uses more than 2 days old don’t count towards rates.</small><input id="used" type="date" required></label>
+<label for="invite" class="wide" id="invitebox">Invite code <small>From the person who invited you to this trial. It works in one browser only.</small><input id="invite" maxlength="60" required autocomplete="off"></label>
+<label class="row wide"><input type="checkbox" id="agree"> <span>I’m a person aged 18 or over. I used this AI myself, what I’ve written is true as far as I know, and no AI filled in this form.</span></label>
+<div class="wide"><div class="ts"></div><button>Continue</button><p class="msg" role="status"></p></div></form>
+<div id="done" hidden><h3 tabindex="-1" id="logged">Logged. Thank you.</h3><p id="when"></p>
+<h4>Put a reminder in your calendar</h4><p>Google Calendar opens with the date filled in. Press Save there. We can’t see your calendar.</p>
+<div class="acts"><a class="btn" id="g30" target="_blank" rel="noopener noreferrer">Remind me in 30 days</a><a class="btn" id="g180" target="_blank" rel="noopener noreferrer">Remind me in 6 months</a></div>
+<p>Using another calendar, such as Apple or Outlook? <button type="button" id="ics" class="quiet">Download both reminders</button></p>
+<p>Each reminder holds a private link to this entry. Anyone who has the link can see, answer or erase the entry, so don’t share it.</p>
+<div class="acts"><button type="button" id="copy" class="quiet">Copy my private link</button><button type="button" id="again" class="quiet">Log another use</button></div><p class="msg" id="donemsg" role="status"></p></div></section>
+
+<section id="v-mine" hidden><h2>Did it hold up?</h2><p class="lead">These are the uses logged in this browser. On another device, open the link in your calendar reminder.</p><p class="msg" id="minemsg" role="status"></p>
+<form id="outform" hidden novalidate><label for="entry" class="wide">Which use?<select id="entry" required></select></label>
+<label for="result">What happened?<select id="result" required><option value="">Choose one</option><option value="held">It held up</option><option value="partly">It partly held up</option><option value="missed">It missed</option><option value="unsure">I can’t tell yet</option></select></label>
+<label for="how2">How do you know?<input id="how2" maxlength="160" required autocomplete="off"></label>
+<label for="cost" class="wide">If it missed, what did it cost? <small>Kept private. Leave out names and anything confidential.</small><textarea id="cost" maxlength="240"></textarea></label>
+<label class="row wide"><input type="checkbox" id="agree2"> <span>This is what really happened, as far as I know, and no AI filled in this form.</span></label>
+<div class="wide"><div class="ts"></div><button>Continue</button><p class="msg" role="status"></p></div></form><div id="mylist"></div></section>
+
+<section id="v-how" hidden class="prose"><h2>How it works</h2>
+<h3>What RealMarks tells you</h3><p>RealMarks records whether an AI’s answer held up for the person who used it. We don’t say why it did or didn’t, and we don’t tell anyone how to fix it. We show what happened, so you can decide what to rely on.</p>
+<h3>From a use to a result</h3><ol><li>You log a use before you know how it turned out.</li><li>After 30 days, and again after 6 months, you say what happened.</li><li>If you don’t reply within 14 days, it counts as “no reply”, and we show how many people didn’t.</li></ol>
+<h3>Where the versions and thinking levels come from</h3><p>Both lists come from models.dev, a public catalogue of what each company currently offers, which is checked once a day. Retired versions and ones that aren’t open to the public are left out. The names can differ slightly from what your app shows, and older or missing versions can be typed in. Thinking levels are recorded with each entry, but rates don’t yet separate them.</p>
+<h3>When we show a rate</h3><p>Only after 30 clear outcomes for the same AI, version and task. We show the likely range beside it. A miss can be reported early, but it counts only once the use is 30 days old, so early misses can’t skew the result. No more than 3 uses from one browser count towards any one result.</p>
+<h3>People only</h3><p>RealMarks is for people. AI systems may not read, fill in, score or moderate anything here. Every entry needs a personal invite code that works in one browser, and has to pass a check by Cloudflare that a person is there. A person then reviews each entry before it counts. None of this can prove who wrote an answer, and some automated entries may get through.</p>
+<h3>What gets left out</h3><p>Uses logged more than 2 days after they happened are kept but don’t count. No use counts until the person running the trial has reviewed it. They can leave out an entry that looks false or repeated. We publish how many were left out.</p>
+<h3>Your privacy</h3><p>We don’t ask for your name or email. What you rely on an AI for, how you checked it and what a miss cost are kept in a private Google Sheet that only the person running the trial, and anyone they give access to, can open. This page shows totals only. Your browser keeps a random key that links your entries to each other, not to a name. The person running the trial could still work out which invite code an entry came from. If you clear your browser, use the link in your calendar reminder. You can erase an entry at any time from My follow-ups, which deletes its row. Google may keep earlier versions of the Sheet for a while. Google stores the Sheet and handles the forms, GitHub hosts this page and Cloudflare checks that you’re a person, so all three handle your connection.</p>
+<h3>Independence</h3><p id="funding"></p><p>AI and product names belong to their owners and are used only to say which one people used. No AI company has approved or endorses this site. The first version of its code was written with Claude, made by Anthropic, one of the companies listed. No AI has any part in collecting, reviewing or calculating results.</p>
+<h3>Who runs this</h3><p id="runner"></p>
+<h3 id="report">Corrections, replies and complaints</h3><p>Tell us if something is wrong, private or unfair. Companies can send a reply for us to publish beside their results. A person reads every message.</p>
+<form id="reportform" novalidate><label for="kind">What is this about?<select id="kind" required><option value="">Choose one</option></select></label><label for="contact">How can we reach you? <small>Optional. We use it only to reply.</small><input id="contact" maxlength="120" autocomplete="off"></label><label for="rtext" class="wide">Your message<textarea id="rtext" maxlength="2000" required></textarea></label><div class="wide"><div class="ts"></div><button>Send</button><p class="msg" role="status"></p></div></form></section>
+</main>
+
+<footer><div class="in"><span class="brand"><svg class="mark" viewBox="0 0 74 18" aria-hidden="true"><circle cx="8" cy="9" r="6.5"/><circle cx="27" cy="9" r="6.5"/><path d="M41 4l10 10M51 4L41 14"/><circle cx="65" cy="9" r="6.5"/></svg><span>RealMarks</span></span><p>Not just how it scored. Did it hold up?</p><p><a href="#how">How it works, privacy and corrections</a></p></div></footer><noscript><p class="notice">RealMarks needs JavaScript to work.</p></noscript></body></html>

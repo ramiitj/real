@@ -5,7 +5,7 @@ export const SITEKEY = '0x4AAAAAAHFApxMTLY42jQbB';
 export const MODELS = ['ChatGPT', 'Claude', 'Copilot', 'DeepSeek', 'Gemini', 'Grok', 'Meta AI', 'Mistral', 'Perplexity', 'Qwen', 'Sarvam', 'Other'];
 // Used when a version’s own thinking levels aren’t known.
 export const LEVELS = ['Off', 'Low', 'Medium', 'High', 'Extra high', 'Max'];
-export const KINDS = ['Something is wrong', 'Private information', 'Reply from a company', 'Legal notice', 'Accessibility problem'];
+export const KINDS = ['Something is wrong', 'Private information', 'Reply from a company', 'Accessibility problem'];
 // Each kind of task, with ready-made descriptions people can tap and edit.
 export const TASKS = {
   'Summarising a document': ['Summary of a contract or agreement', 'Summary of a report', 'Summary of a research paper', 'Summary of meeting notes', 'Key points from a policy or government notice', 'Summary of a long email thread'],
